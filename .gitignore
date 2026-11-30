@@ -1,0 +1,12 @@
+node_modules/
+.next/
+venv/
+runs/
+weights/
+uploads/
+__pycache__/
+*.pt
+*.onnx
+*.mp4
+.env*
+app/data/sessions*.json

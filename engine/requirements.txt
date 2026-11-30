@@ -1,0 +1,10 @@
+# CPU torch: pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+ultralytics>=8.4
+lap
+opencv-python-headless
+numpy
+scipy
+pillow
+yt-dlp
+rtmlib
+onnxruntime

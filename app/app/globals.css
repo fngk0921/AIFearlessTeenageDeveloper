@@ -1,0 +1,83 @@
+@import "tailwindcss";
+@source not "../design-ref";
+@source not "../data";
+
+/* ABC 디자인 토큰 (Figma 변수 이름 그대로) */
+:root {
+  --label-primary: #191816;
+  --label-secondary: #66635d;
+  --label-inverse: #fffaf2;
+  --label-inverse-muted: #c7c0b6;
+  --bg-main: #f4f3f0;
+  --bg-surface: #ffffff;
+  --bg-subtle: #ebe9e4;
+  --bg-inverse: #161513;
+  --line-subtle: #dedbd4;
+  --overlay-control: #252321;
+  --accent-orange: #ef6a38;
+  --accent-wash: #f8e5db;
+  --surface-dark: #111111;
+  --grey-500: #6b6b6b;
+  --grey-300: #a3a3a3;
+}
+
+@theme inline {
+  --font-kr: var(--font-noto-kr), "Noto Sans KR", system-ui, sans-serif;
+  --font-geist: var(--font-geist-sans), "Geist", var(--font-noto-kr), system-ui, sans-serif;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+body {
+  background: #d9d6cf;
+  color: var(--label-primary);
+  font-family: var(--font-noto-kr), "Noto Sans KR", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-kr {
+  font-family: var(--font-noto-kr), "Noto Sans KR", system-ui, sans-serif;
+}
+.font-geist {
+  font-family: var(--font-geist-sans), "Geist", var(--font-noto-kr), system-ui, sans-serif;
+}
+
+/* 폰 프레임: 데스크톱에서는 402×874 iPhone 프레임, 모바일에서는 전체 화면 */
+.phone-stage {
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.phone {
+  position: relative;
+  width: 402px;
+  height: 874px;
+  overflow: hidden;
+  border-radius: 56px;
+  box-shadow: 0 30px 80px rgba(17, 17, 17, 0.25), 0 0 0 10px #111;
+  background: var(--bg-main);
+}
+@media (max-width: 500px), (max-height: 760px) and (max-width: 900px) {
+  .phone-stage { display: block; }
+  .phone {
+    width: 100vw;
+    height: 100dvh;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+/* 참고 범위 빗금 */
+.hatch {
+  background-image: repeating-linear-gradient(135deg, rgba(239,106,56,0.35) 0 1px, transparent 1px 4px);
+  background-color: rgba(248, 229, 219, 0.7);
+}
